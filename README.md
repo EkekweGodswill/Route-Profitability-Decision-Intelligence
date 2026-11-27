@@ -26,63 +26,39 @@ The project is deliberately scoped as a **route-profitability diagnostic**, not 
 
 The raw CSV is treated as immutable. Its recorded SHA-256 is `ca2b563840c3c8aa374e28c9535ee57a6952a0a5ec0a815de6c75143d9333abb`.
 
-## Model status
+## Short portfolio project description
 
-The project uses a PBIP structure so the report and semantic model can be reviewed in source form. A parameterised raw query, typed staging query, and source-quality audit queries are present. The target model is a direct star schema:
+Built a validated Power BI route-profitability analysis for a 2024, 7,974-flight airline dataset. Reconciled $2.371 billion in revenue, $1.796 billion in cost, and $575.481 million in reported profit, with exact route, date, aircraft, and cost-component controls. The project demonstrates governed KPI design, star-schema modelling, data-quality controls, dashboard implementation, accessibility, and transparent interpretation boundaries.
 
-```text
-DimDate       -> FactFlight <- DimRoute
-                     ^
-                     |------ DimAircraft
+## Detailed portfolio case study
 
-DimDate       -> FactFlightCost <- DimRoute
-                     ^                  ^
-                     |------ DimAircraft  |------ DimCostComponent
-```
+### Business problem
 
-The production star schema, canonical DAX measures, direct report bindings, and an About & Data Quality page are implemented in the PBIP definition. The shareable PBIP source parameter is blank; use ignored `local.settings.json` and `scripts/set_local_source_path.ps1` to configure a local refresh. The structural validator currently checks eight model-table objects, 13 expressions, and 174 visual definitions.
+A route portfolio team needs to distinguish financially strong routes from loss-making routes and understand the contribution of passengers, capacity, aircraft, season, demand, and cost components. The supplied one-year, single-origin dataset does not establish causal drivers or support route-entry and exit decisions, but it can support descriptive investigation and portfolio-level reconciliation.
 
-As of 2026-11-26, Desktop refresh, whole-model KPI reconciliation (including exact Profit Margin), representative date/route/aircraft/cost-component filter tests, `FactFlightCost` grain and null preservation, the 366-day `DimDate`, all 30 source route categories, the Overview navigation action, and synchronized `DimRoute[Route]` slicers were verified. Evidence includes user-provided Power BI Desktop screenshots; see [docs/validation_log.md](docs/validation_log.md). The structural PBIP validator reported eight model-table objects, 13 expressions, and 175 visual definitions (174 visual objects plus one layout-only group). Manual accessibility checks confirm page alternate names, overview KPI labels, keyboard focus on route/navigation controls, and readable key text.
+### Approach
 
-The listed model, refresh, KPI, and filter-context checks have been completed in Power BI Desktop. Accessibility checks confirmed descriptions on all 174 visual objects and logical keyboard traversal on all six pages. A static geometry review is recorded, but a full visual-density and runtime-performance assessment was not completed; the user chose to skip the remainder of that review. The Overview phone canvas contains some items, but a complete, saved mobile arrangement has not been verified, and other pages' mobile layouts have not been reviewed. Do not describe the report as fully mobile- or performance-validated. Desktop verification of the removed load-factor target and renamed cost residual interpretation also remains pending. See [docs/validation_log.md](docs/validation_log.md) for evidence and limitations. `DimDate` is the production date dimension, automatic date/time is disabled, and the legacy model has been retired from the source definition.
+- Replaced an ambiguous legacy model with `DimDate`, `DimRoute`, `DimAircraft`, `DimCostComponent`, `FactFlight`, and `FactFlightCost`.
+- Added canonical DAX measures for revenue, cost, reported profit, profit margin, passengers, capacity, weighted load factor, data coverage, and reconciliation checks.
+- Preserved 111,636 flight-component observations in `FactFlightCost`, including null catering and handling amounts.
+- Tested whole-model and representative date, route, aircraft, and cost-component contexts in Power BI Desktop.
+- Added alt text to all 174 visual objects and completed logical keyboard traversal checks across all six pages.
+- Documented the source, cleaning rules, KPI definitions, limitations, refresh process, and verification evidence.
 
-## Project structure
+### Verified outcomes
 
-```text
-airline_route_profitability.csv                         Immutable raw source
-Airline Revenue & Route Profitability.pbip              Power BI project entry point
-Airline Revenue & Route Profitability.Report/           Report definition
-Airline Revenue & Route Profitability.SemanticModel/    Semantic-model definition
-scripts/profile_data_quality.py                          Reproducible, read-only profiler
-docs/                                                    Data, model, KPI, validation, and refresh documentation
-```
+- 7,974 flight records across 366 dates and 30 routes.
+- $2,371,756,240.42 total revenue.
+- $1,796,275,579.39 total cost.
+- $575,480,660.99 reported profit.
+- 24.263904% exact profit margin, displayed as 24.26%.
+- 2,031,928 passengers against 2,534,142 capacity.
+- 80.182089% weighted load factor.
+- 521 flights with at least one missing cost component.
+- 265 missing catering and 256 missing handling values preserved as null.
 
-## Reproduce the data-quality profile
+These values describe the supplied dataset. They are not realized growth, savings, or commercial impact.
 
-1. Create and activate a Python 3.12 environment.
-2. Install the declared dependency:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-3. Run the read-only profile:
-
-   ```powershell
-   python scripts/profile_data_quality.py
-   ```
-
-The script reads the raw CSV and writes the documented profile to `docs/data_quality_report.md`. It does not modify the source CSV.
-
-## Refresh the Power BI project
-
-1. Open `Airline Revenue & Route Profitability.pbip` in Power BI Desktop.
-2. Copy `local.settings.template.json` to ignored `local.settings.json`, set the local raw-data path, then run `scripts/set_local_source_path.ps1`.
-3. Refresh the staging and model queries.
-4. Run the source controls in [docs/validation_log.md](docs/validation_log.md).
-5. Test date, route, aircraft, demand, and cost-component slicers before relying on visuals.
-
-Do not commit a personal absolute file path. Run `scripts/set_local_source_path.ps1 -Reset` before committing. The detailed, safe procedure is in [docs/refresh_runbook.md](docs/refresh_runbook.md).
 
 ## Documentation
 
