@@ -66,11 +66,8 @@ These values describe the supplied dataset. They are not realized growth, saving
 - [Data dictionary](docs/data_dictionary.md)
 - [Cleaning and star-schema plan](docs/cleaning_and_star_schema_plan.md)
 - [KPI catalogue](docs/kpi_catalog.md)
-- [Refresh runbook](docs/refresh_runbook.md)
 - [Validation log](docs/validation_log.md)
 - [Limitations and decision boundaries](docs/limitations.md)
-- [Career and recruitment positioning](docs/career_positioning.md)
-- [Hiring manager assessment](docs/hiring_manager_assessment.md)
 
 ## Portfolio quality standards
 
