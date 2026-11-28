@@ -34,7 +34,7 @@ I built a validated Power BI route-profitability analysis for a 2024, 7,974-flig
 
 ### Business problem
 
-A route portfolio team needs to distinguish financially strong routes from loss-making routes and understand the contribution of passengers, capacity, aircraft, season, demand, and cost components. The supplied one-year, single-origin dataset does not establish causal drivers or support route-entry and exit decisions, but it can support descriptive investigation and portfolio-level reconciliation.
+A route portfolio team needs to distinguish financially strong routes from loss-making routes and understand the contribution of passengers, capacity, aircraft, season, demand, and cost components. The supplied one-year, single-origin dataset does not establish causal drivers or support route-entry and exit decisions, but it supports descriptive investigation and portfolio-level reconciliation.
 
 ### Approach
 
