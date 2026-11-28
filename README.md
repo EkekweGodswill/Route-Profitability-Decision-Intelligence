@@ -28,7 +28,7 @@ The project is deliberately scoped as a **route-profitability diagnostic**, not 
                           
 ## Short portfolio project description
 
-Built a validated Power BI route-profitability analysis for a 2024, 7,974-flight airline dataset. Reconciled $2.371 billion in revenue, $1.796 billion in cost, and $575.481 million in reported profit, with exact route, date, aircraft, and cost-component controls. The project demonstrates governed KPI design, star-schema modelling, data-quality controls, dashboard implementation, accessibility, and transparent interpretation boundaries.
+I built a validated Power BI route-profitability analysis for a 2024, 7,974-flight airline dataset. Reconciled $2.371 billion in revenue, $1.796 billion in cost, and $575.481 million in reported profit, with exact route, date, aircraft, and cost-component controls. The project demonstrates governed KPI design, star-schema modelling, data-quality controls, dashboard implementation, accessibility, and transparent interpretation boundaries.
 
 ## Detailed portfolio case study
 
@@ -38,7 +38,7 @@ A route portfolio team needs to distinguish financially strong routes from loss-
 
 ### Approach
 
-- Replaced an ambiguous legacy model with `DimDate`, `DimRoute`, `DimAircraft`, `DimCostComponent`, `FactFlight`, and `FactFlightCost`.
+- I replaced an ambiguous legacy model with `DimDate`, `DimRoute`, `DimAircraft`, `DimCostComponent`, `FactFlight`, and `FactFlightCost`.
 - Added canonical DAX measures for revenue, cost, reported profit, profit margin, passengers, capacity, weighted load factor, data coverage, and reconciliation checks.
 - Preserved 111,636 flight-component observations in `FactFlightCost`, including null catering and handling amounts.
 - Tested whole-model and representative date, route, aircraft, and cost-component contexts in Power BI Desktop.
