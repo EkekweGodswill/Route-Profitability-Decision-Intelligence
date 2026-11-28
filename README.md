@@ -24,7 +24,7 @@ The project is deliberately scoped as a **route-profitability diagnostic**, not 
 - Currency: USD, per the approved project business rule.
 - Raw source: `airline_route_profitability.csv`.
 
-The raw CSV is treated as immutable. Its recorded SHA-256 is `ca2b563840c3c8aa374e28c9535ee57a6952a0a5ec0a815de6c75143d9333abb`.
+[📊 Power BI Dashboard Link]("https://app.powerbi.com/view?r=eyJrIjoiOTY3OTQwYzAtNmY0My00ZWQ1LTgzN2UtMjQ0ZTRlMjE4ZWFjIiwidCI6IjBiNWU0NGE4LWQ1MjctNGZjMy05NjExLWJmMjQ1MmY1ZTcyOCJ9&pageName=666a2256eb80bc2b0a9d")
 
 ## Short portfolio project description
 
