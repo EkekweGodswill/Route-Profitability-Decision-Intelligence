@@ -24,8 +24,8 @@ The project is deliberately scoped as a **route-profitability diagnostic**, not 
 - Currency: USD, per the approved project business rule.
 - Raw source: `airline_route_profitability.csv`.
 
-[📊 Power BI Dashboard Link]("https://app.powerbi.com/view?r=eyJrIjoiOTY3OTQwYzAtNmY0My00ZWQ1LTgzN2UtMjQ0ZTRlMjE4ZWFjIiwidCI6IjBiNWU0NGE4LWQ1MjctNGZjMy05NjExLWJmMjQ1MmY1ZTcyOCJ9&pageName=666a2256eb80bc2b0a9d")
-
+[📊 Power BI Dashboard Link](https://app.powerbi.com/view?r=eyJrIjoiOTY3OTQwYzAtNmY0My00ZWQ1LTgzN2UtMjQ0ZTRlMjE4ZWFjIiwidCI6IjBiNWU0NGE4LWQ1MjctNGZjMy05NjExLWJmMjQ1MmY1ZTcyOCJ9&pageName=666a2256eb80bc2b0a9d)
+                          
 ## Short portfolio project description
 
 Built a validated Power BI route-profitability analysis for a 2024, 7,974-flight airline dataset. Reconciled $2.371 billion in revenue, $1.796 billion in cost, and $575.481 million in reported profit, with exact route, date, aircraft, and cost-component controls. The project demonstrates governed KPI design, star-schema modelling, data-quality controls, dashboard implementation, accessibility, and transparent interpretation boundaries.
